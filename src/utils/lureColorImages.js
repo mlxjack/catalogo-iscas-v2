@@ -1,5 +1,13 @@
 // Auto-generated lure color images manifest
 export const lureColorManifest = {
+  "pincho-jig-de-treino": {
+      "laranjaamarelo": "iscas_cores/pincho-jig-de-treino/laranja-amarelo.jpg",
+      "rosavermelho": "iscas_cores/pincho-jig-de-treino/rosa-vermelho.jpg",
+      "verdeamarelo": "iscas_cores/pincho-jig-de-treino/verde-amarelo.jpg",
+      "uso1": "iscas_cores/pincho-jig-de-treino/uso-laranja-amarelo.jpg",
+      "uso2": "iscas_cores/pincho-jig-de-treino/uso-rosa-vermelho.jpg",
+      "uso3": "iscas_cores/pincho-jig-de-treino/uso-verde-amarelo.jpg"
+  },
   "isca-artificial-camarao-jig-head-articulado": {
     "amareloneon": "iscas_cores/isca-artificial-camarao-jig-head-articulado/amarelo-neon.png",
     "brancoperola": "iscas_cores/isca-artificial-camarao-jig-head-articulado/Branco-perola.png",
