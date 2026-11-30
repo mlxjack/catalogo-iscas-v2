@@ -459,6 +459,14 @@ export default function ProductDetails() {
     // 10. Status / Disponibilidade
     specs.push({ label: 'Disponibilidade', value: 'Em Estoque (Pronta Entrega)' });
 
+    // Pincho Jig de Treino não é isca: tira as especificações de isca (ação, espécies, técnica, anzol)
+    if (product.id === 'pincho-jig-de-treino') {
+      const fora = ['Ação / Flutuabilidade', 'Espécies Alvo', 'Técnica Indicada', 'Anzol Ideal / Recomendado', 'Montagem Compatível'];
+      return specs
+        .filter((s) => !fora.includes(s.label))
+        .map((s) => (s.label === 'Categoria' ? { ...s, value: 'Acessório de Treino' } : s));
+    }
+
     return specs;
   };
 

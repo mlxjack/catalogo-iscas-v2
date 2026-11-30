@@ -17,7 +17,10 @@ export const colorFiles = [
   "Véu-da-Noite.jpg",
   "amarelo-neon.jpg",
   "laranja-Neon.png",
-  "preto-brilhante.png"
+  "preto-brilhante.png",
+  "Laranja-Amarelo.svg",
+  "Rosa-Vermelho.svg",
+  "Verde-Amarelo.svg"
 ];
 
 export const normalizeString = (str) =>
