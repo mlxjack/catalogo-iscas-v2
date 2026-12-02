@@ -42,8 +42,8 @@ function PromoBanner() {
   return (
     <div className="promo-banner">
       <img
-        src={`${import.meta.env.BASE_URL}promo/promocao-cores-outubro-2026.webp`}
-        alt="Promoção das Cores — 12% OFF em todos os modelos nas cores Laranja Neon, Verde Neon, Capim Rubi e Preto Brilhante. Válido durante outubro"
+        src={`${import.meta.env.BASE_URL}promo/promocao-cores-dezembro-2026.webp`}
+        alt="Promoção das Cores — 12% OFF nas cores selecionadas: Chá, Rapadura, Roxo Estelar e Preto Brilhante. Válido durante dezembro"
         className="promo-banner-img"
       />
     </div>
