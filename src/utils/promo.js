@@ -1,17 +1,17 @@
-// Promocao das Cores de OUTUBRO/2026: 12% OFF nas cores Laranja Neon,
-// Verde Neon, Capim Rubi e Preto Brilhante, durante todo o mes de outubro.
-// (A edicao anterior -- Preto Brilhante, Amarelo Neon, Glow e Branco Perola,
-// 24/08 a 30/09 -- ja encerrou.) Ativa/desativa sozinha com base na data
+// Promocao das Cores de DEZEMBRO/2026: 12% OFF nas cores Cha, Rapadura,
+// Roxo Estelar e Preto Brilhante, durante todo o mes de dezembro.
+// (Edicoes anteriores ja encerradas: outubro -- Laranja Neon, Verde Neon,
+// Capim Rubi e Preto Brilhante -- e 24/08 a 30/09.) Ativa/desativa sozinha com base na data
 // local do visitante -- nao precisa de nenhuma acao manual no dia em que
 // comeca ou termina.
 
 import { BLACK_NOVEMBER_30 } from './blackNovember30';
 
-const PROMO_START = new Date(2026, 9, 1, 0, 0, 0);    // 1 de outubro de 2026, 00:00
-const PROMO_END = new Date(2026, 9, 31, 23, 59, 59);  // 31 de outubro de 2026, 23:59
+const PROMO_START = new Date(2026, 11, 1, 0, 0, 0);    // 1 de dezembro de 2026, 00:00
+const PROMO_END = new Date(2026, 11, 31, 23, 59, 59);  // 31 de dezembro de 2026, 23:59
 const PROMO_DISCOUNT = 0.12; // 12%
 
-const PROMO_COLORS = ['Laranja Neon', 'Verde Neon', 'Capim Rubi', 'Preto Brilhante'];
+const PROMO_COLORS = ['Chá', 'Rapadura', 'Roxo Estelar', 'Preto Brilhante'];
 
 const normalize = (str) =>
   (str || '')
@@ -20,7 +20,8 @@ const normalize = (str) =>
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]/g, '');
 
-const PROMO_COLORS_NORM = new Set(PROMO_COLORS.map(normalize));
+// 'Roxo Estrelar' e a grafia antiga do mesmo nome ('Roxo Estelar' na loja)
+const PROMO_COLORS_NORM = new Set([...PROMO_COLORS.map(normalize), 'roxoestrelar']);
 
 // ---- Black November 2026 (01/11 a 30/11) ----
 // A janela de datas vive em public/black-november/bn.js, que tambem expoe
