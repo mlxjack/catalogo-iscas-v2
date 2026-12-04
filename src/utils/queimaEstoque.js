@@ -474,15 +474,10 @@ export const QUEIMA_ESTOQUE = {
    }
   },
   "Salmão Radiante": {
-   "5cm|Kit com 6 Unidades": {
-    "sku": "IS4413050006",
-    "price": 6.72,
-    "de": 9.6
-   },
    "5cm|A granel - 20 Unidades": {
     "sku": "IS4413050020",
     "price": 21.28,
-    "de": 30.4
+    "de": 9.6
    }
   },
   "Verde Cósmico": {
@@ -837,11 +832,6 @@ export const QUEIMA_ESTOQUE = {
     "sku": "IS6212045020",
     "price": 18.8,
     "de": 26.85
-   },
-   "4.5cm|A granel - 100 Unidades": {
-    "sku": "IS6212045100",
-    "price": 84.6,
-    "de": 120.85
    }
   },
   "Verde Cósmico": {
@@ -849,16 +839,6 @@ export const QUEIMA_ESTOQUE = {
     "sku": "IS6214045006",
     "price": 5.94,
     "de": 8.48
-   },
-   "4.5cm|A granel - 20 Unidades": {
-    "sku": "IS6214045020",
-    "price": 18.8,
-    "de": 26.85
-   },
-   "4.5cm|A granel - 100 Unidades": {
-    "sku": "IS6214045100",
-    "price": 84.6,
-    "de": 120.85
    }
   }
  },
@@ -1452,11 +1432,6 @@ export const QUEIMA_ESTOQUE = {
     "price": 37.24,
     "de": 53.2
    },
-   "8cm|A granel - 100 Unidades": {
-    "sku": "IS0603080100",
-    "price": 167.59,
-    "de": 239.41
-   },
    "10cm|Kit com 3 Unidades": {
     "sku": "IS0603100003",
     "price": 11.2,
@@ -1633,11 +1608,6 @@ export const QUEIMA_ESTOQUE = {
     "price": 37.24,
     "de": 53.2
    },
-   "8cm|A granel - 100 Unidades": {
-    "sku": "IS0610080100",
-    "price": 167.59,
-    "de": 239.41
-   },
    "10cm|Kit com 3 Unidades": {
     "sku": "IS0610100003",
     "price": 11.2,
@@ -1674,11 +1644,6 @@ export const QUEIMA_ESTOQUE = {
     "sku": "IS0612080004",
     "price": 7.84,
     "de": 11.2
-   },
-   "8cm|A granel - 20 Unidades": {
-    "sku": "IS0612080020",
-    "price": 37.24,
-    "de": 53.2
    }
   },
   "Salmão Radiante": {
@@ -1723,11 +1688,6 @@ export const QUEIMA_ESTOQUE = {
     "sku": "IS0614080020",
     "price": 37.24,
     "de": 53.2
-   },
-   "8cm|A granel - 100 Unidades": {
-    "sku": "IS0614080100",
-    "price": 167.59,
-    "de": 239.41
    },
    "10cm|Kit com 3 Unidades": {
     "sku": "IS0614100003",
@@ -2089,11 +2049,6 @@ export const QUEIMA_ESTOQUE = {
     "price": 224.0,
     "de": 320.0
    },
-   "9cm|Kit com 3 Unidades": {
-    "sku": "PA10544",
-    "price": 12.32,
-    "de": 17.6
-   },
    "9cm|A granel - 20 Unidades": {
     "sku": "PA10870",
     "price": 78.03,
@@ -2123,13 +2078,6 @@ export const QUEIMA_ESTOQUE = {
     "sku": "PA11012",
     "price": 336.0,
     "de": 480.0
-   }
-  },
-  "Rosa": {
-   "5cm|Kit com 4 Unidades": {
-    "sku": "PA12447",
-    "price": 10.76,
-    "de": 15.36
    }
   },
   "Rubi Dourado": {
@@ -2256,11 +2204,6 @@ export const QUEIMA_ESTOQUE = {
     "sku": "PA11033",
     "price": 224.0,
     "de": 320.0
-   },
-   "9cm|Kit com 3 Unidades": {
-    "sku": "PA10579",
-    "price": 12.32,
-    "de": 17.6
    },
    "11cm|Kit com 2 Unidades": {
     "sku": "PA10580",
@@ -2799,13 +2742,6 @@ export const QUEIMA_ESTOQUE = {
     "price": 21.28,
     "de": 30.4
    }
-  },
-  "Salmão Radiante": {
-   "5cm|Kit com 6 Unidades": {
-    "sku": "IS5013050006",
-    "price": 6.72,
-    "de": 9.6
-   }
   }
  },
  "isca-artificial-danca-dagua": {
@@ -3211,6 +3147,15 @@ export const QUEIMA_ESTOQUE = {
     "sku": "IS3620080020",
     "price": 42.56,
     "de": 60.8
+   }
+  }
+ },
+ "kit-isca-artificial-garra-brava": {
+  "Beijo da Sombra": {
+   "9cm|Kit com 2 Unidades": {
+    "sku": "IS2203090002",
+    "price": 11.76,
+    "de": 16.8
    }
   }
  },
@@ -4149,11 +4094,6 @@ export const QUEIMA_ESTOQUE = {
    }
   },
   "Verde Cósmico": {
-   "3cm|Kit com 12 Unidades": {
-    "sku": "IS2014030012",
-    "price": 10.08,
-    "de": 14.4
-   },
    "4.5cm|Kit com 9 Unidades": {
     "sku": "IS2014045009",
     "price": 10.08,
