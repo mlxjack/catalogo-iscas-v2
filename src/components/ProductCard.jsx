@@ -4,6 +4,7 @@ import { getColorImage } from '../utils/colorHelper';
 import { getVariedCoverImage } from '../utils/lureColorImages';
 import { isPromoActive, getColorDiscount, getProductMaxDiscount, discountPct } from '../utils/promo';
 import { getLureShapeCategoryLabel } from '../utils/lureShapeCategories';
+import { getQueimaMaxPct } from '../utils/queima';
 
 export default function ProductCard({ product }) {
   const mainImage = getVariedCoverImage(product) || product.images[0] || `${import.meta.env.BASE_URL}logo.png`;
@@ -18,6 +19,8 @@ export default function ProductCard({ product }) {
   const isPromoColor = (c) => getColorDiscount(c, product.id) > 0;
   const maxDiscount = getProductMaxDiscount(product.id, productColors);
   const hasPromoColor = promoActive && maxDiscount > 0;
+  // Queima de Estoque: cores da queima ficam dentro da pagina do produto
+  const queimaMax = getQueimaMaxPct(product.id);
 
   // A previa do card mostra so as 8 primeiras cores; durante a promocao,
   // as cores com desconto vem primeiro pra nao ficarem escondidas no "+N".
@@ -28,7 +31,9 @@ export default function ProductCard({ product }) {
   return (
     <article className="product-card">
       <div className="product-card-media">
-        {hasPromoColor && (
+        {queimaMax > 0 ? (
+          <span className="product-card-promo-ribbon">Queima até -{queimaMax}%</span>
+        ) : hasPromoColor && (
           <span className="product-card-promo-ribbon">{maxDiscount >= 0.3 ? `até -${discountPct(maxDiscount)}%` : `-${discountPct(maxDiscount)}%`}</span>
         )}
         <Link to={`/product/${product.id}`}>
