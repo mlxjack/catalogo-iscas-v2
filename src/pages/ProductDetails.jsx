@@ -11,6 +11,7 @@ import { getProductBadges } from '../utils/productBadges';
 import { getLureShapeCategoryLabel } from '../utils/lureShapeCategories';
 import { getSkuNote } from '../utils/skuAlerts';
 import { getOffPatternSku, isOffPatternExcluded } from '../utils/offPatternSkus';
+import { getQueimaColors, getQueimaEntry, getQueimaCombos, queimaPct, getQueimaColorImage, getQueimaSwatch, getQueimaMaxPct } from '../utils/queima';
 
 export default function ProductDetails() {
   const { handle } = useParams();
@@ -22,12 +23,16 @@ export default function ProductDetails() {
   const [currentVariant, setCurrentVariant] = useState(null);
   const [selecaoQty, setSelecaoQty] = useState(1);
   const [offColor, setOffColor] = useState(null);
+  // cor da Queima de Estoque escolhida (variacao em promocao do proprio produto)
+  const [queimaColor, setQueimaColor] = useState(null);
 
   const productVideo = getProductVideo(handle);
   const productBadges = getProductBadges(handle);
 
   useEffect(() => {
     setShowVideo(false);
+    setQueimaColor(null);
+    setOffColor(null);
     const fetchProduct = async () => {
       try {
         const data = await loadProducts();
@@ -79,7 +84,7 @@ export default function ProductDetails() {
   useEffect(() => {
     if (product && Object.keys(selectedOptions).length > 0) {
       const selectedColor = selectedOptions['Cor'] || selectedOptions['cor'] || selectedOptions['Color'];
-      if (selectedColor) {
+      if (selectedColor && !queimaColor) {
         const lureImgUrl = getLureColorImage(product.id, selectedColor);
         if (lureImgUrl) {
           const imgIndex = product.images.findIndex(i => i === lureImgUrl);
@@ -127,7 +132,7 @@ export default function ProductDetails() {
 
       setCurrentVariant(matchedVariant || product.variants[0]);
     }
-  }, [selectedOptions, product]);
+  }, [selectedOptions, product, queimaColor]);
 
   if (loading) {
     return (
@@ -166,8 +171,25 @@ export default function ProductDetails() {
     return a === b || normalizeOpt2(a) === normalizeOpt2(b);
   };
 
+  const isColorKey = (k) => k.toLowerCase().includes('cor') || k.toLowerCase().includes('color');
+
+  // Com uma cor da queima escolhida, Tamanho/Quantidade so andam entre as combinacoes da queima.
+  const selectQueimaCombo = (optionName, value) => {
+    const combos = getQueimaCombos(product.id, queimaColor);
+    const want = { Tamanho: selectedOptions['Tamanho'], Quantidade: selectedOptions['Quantidade'], [optionName]: value };
+    const hit = combos.find(([t, q]) => matchOpt(t, want.Tamanho) && matchOpt(q, want.Quantidade))
+      || combos.find(([t, q]) => matchOpt(optionName === 'Tamanho' ? t : q, value));
+    if (!hit) return;
+    setSelectedOptions((prev) => ({ ...prev, Tamanho: hit[0], Quantidade: hit[1] }));
+  };
+
   const handleOptionSelect = (optionName, value) => {
+    if (queimaColor && !isColorKey(optionName)) {
+      selectQueimaCombo(optionName, value);
+      return;
+    }
     setOffColor(null);
+    setQueimaColor(null);
     setSelectedOptions(prev => {
       const nextOptions = { ...prev, [optionName]: value };
       if (!product) return nextOptions;
@@ -247,6 +269,12 @@ export default function ProductDetails() {
     if (!product) return true;
     const optNameLower = optionName.toLowerCase();
 
+    if (queimaColor && !isColorKey(optionName)) {
+      const combos = getQueimaCombos(product.id, queimaColor);
+      if (optionName === 'Tamanho') return combos.some(([t]) => matchOpt(t, val));
+      if (optionName === 'Quantidade') return combos.some(([t, q]) => matchOpt(t, selectedOptions['Tamanho']) && matchOpt(q, val));
+    }
+
     // Tamanho and Cor buttons should ALWAYS be 100% clickable and available
     if (optNameLower.includes('tamanho') || optNameLower.includes('size') || optNameLower.includes('cor') || optNameLower.includes('color')) {
       return true;
@@ -274,7 +302,30 @@ export default function ProductDetails() {
   };
 
   const selectedColorForPromo = selectedOptions['Cor'] || selectedOptions['cor'] || selectedOptions['Color'];
-  const selectedDiscount = offColor ? 0.3 : (isPromoActive() ? getColorDiscount(selectedColorForPromo, product.id) : 0);
+  const queimaEntry = queimaColor
+    ? getQueimaEntry(product.id, queimaColor, selectedOptions['Tamanho'], selectedOptions['Quantidade'])
+    : null;
+  const queimaColors = getQueimaColors(product.id);
+  const selectedDiscount = queimaColor
+    ? queimaPct(queimaEntry) / 100
+    : offColor ? 0.3 : (isPromoActive() ? getColorDiscount(selectedColorForPromo, product.id) : 0);
+
+  const handleQueimaColor = (c) => {
+    const next = queimaColor === c ? null : c;
+    setOffColor(null);
+    setQueimaColor(next);
+    if (!next) return;
+    // a embalagem atual pode nao existir na queima dessa cor: vai para a mais proxima que existe
+    const combos = getQueimaCombos(product.id, next);
+    const hit = combos.find(([t, q]) => matchOpt(t, selectedOptions['Tamanho']) && matchOpt(q, selectedOptions['Quantidade']))
+      || combos.find(([t]) => matchOpt(t, selectedOptions['Tamanho']))
+      || combos[0];
+    if (hit) setSelectedOptions((prev) => ({ ...prev, Tamanho: hit[0], Quantidade: hit[1] }));
+    setShowVideo(false);
+    const url = getQueimaColorImage(product.id, next);
+    const idx = url ? product.images.findIndex((i) => i === url) : -1;
+    if (idx !== -1) setActiveImage(idx);
+  };
 
   const offExcluded = (c) => isOffPatternExcluded(product.id, c, selectedOptions['Tamanho'], selectedOptions['Quantidade']);
 
@@ -293,7 +344,10 @@ export default function ProductDetails() {
   // cor "fora de padrao" escolhida substitui a cor do seletor no texto enviado
   const optionsWithOff = () => {
     const out = { ...selectedOptions };
-    if (offColor) {
+    if (queimaColor) {
+      const key = Object.keys(product.options).find(isColorKey);
+      if (key) out[key] = `${queimaColor} (Queima de Estoque)`;
+    } else if (offColor) {
       const key = Object.keys(product.options).find((k) => k.toLowerCase().includes('cor') || k.toLowerCase().includes('color'));
       if (key) out[key] = `${offColor} (Black November -30%)`;
     }
@@ -301,8 +355,13 @@ export default function ProductDetails() {
   };
   const promoApplies = selectedDiscount > 0;
   const offPatternColors = getOffPatternColors(product.id);
-  const rawPrice = currentVariant && currentVariant.price > 0 ? currentVariant.price : null;
-  const promoPrice = promoApplies && rawPrice ? getPromoPrice(rawPrice, selectedDiscount) : null;
+  let rawPrice = currentVariant && currentVariant.price > 0 ? currentVariant.price : null;
+  let promoPrice = promoApplies && rawPrice ? getPromoPrice(rawPrice, selectedDiscount) : null;
+  if (queimaColor) {
+    // preco da queima vem pronto da loja (preco "de" = preco comparativo da loja)
+    rawPrice = queimaEntry ? (queimaEntry.de > queimaEntry.price ? queimaEntry.de : queimaEntry.price) : null;
+    promoPrice = queimaEntry && queimaEntry.de > queimaEntry.price ? queimaEntry.price : null;
+  }
 
   const formatPrice = (v) => `R$ ${v.toFixed(2).replace('.', ',')}`;
   const displayPrice = rawPrice ? formatPrice(rawPrice) : 'Consulte Preço';
@@ -310,6 +369,7 @@ export default function ProductDetails() {
   // SKU so vale se a variacao encontrada tem mesmo a cor escolhida (cor sem variacao
   // real ou cor 'fora de padrao' nunca herda o SKU de outra cor).
   const skuForSelection = () => {
+    if (queimaColor) return queimaEntry ? queimaEntry.sku : null;
     if (!currentVariant || !currentVariant.sku) return null;
     const colorKey = Object.keys(product.options).find((k) => k.toLowerCase().includes('cor') || k.toLowerCase().includes('color'));
     if (!colorKey) return currentVariant.sku;
@@ -327,7 +387,7 @@ export default function ProductDetails() {
     return `https://wa.me/5511941900602?text=${encodeURIComponent(text)}`;
   };
 
-  const canAddToSelecao = currentVariant && currentVariant.price > 0;
+  const canAddToSelecao = queimaColor ? !!queimaEntry : currentVariant && currentVariant.price > 0;
 
   const handleAddToSelecao = () => {
     if (!window.MinhaSelecao || !canAddToSelecao) return;
@@ -342,7 +402,7 @@ export default function ProductDetails() {
       variant,
       qty: selecaoQty,
       // na promocao (Black November etc.) a lista recebe o preco com desconto
-      unitPrice: promoPrice || currentVariant.price,
+      unitPrice: queimaEntry ? queimaEntry.price : (promoPrice || currentVariant.price),
     });
     setSelecaoQty(1);
   };
@@ -366,8 +426,9 @@ export default function ProductDetails() {
 
     // 3. Opções dinâmicas ativas (Cor, Tamanho, Quantidade, etc.)
     const optionKeys = Object.keys(product.options);
+    const shownOptions = optionsWithOff();
     optionKeys.forEach(key => {
-      const val = selectedOptions[key];
+      const val = shownOptions[key];
       if (val) {
         specs.push({ label: key, value: val });
       }
@@ -565,7 +626,7 @@ export default function ProductDetails() {
               return (
                 <div key={optionName} className="info-section">
                   <h2 className="info-section-title">
-                    {optionName}: <span className="info-section-value">{selectedOptions[optionName]}</span>
+                    {optionName}: <span className="info-section-value">{isColor && queimaColor ? `${queimaColor} (Queima de Estoque)` : selectedOptions[optionName]}</span>
                   </h2>
 
                   {isColor ? (
@@ -581,13 +642,13 @@ export default function ProductDetails() {
                         return (
                           <button
                             key={val}
-                            className={`swatch-btn ${selectedOptions[optionName] === val ? 'active' : ''} ${!available ? 'unavailable' : ''} ${isPromo ? 'swatch-btn-promo' : ''}`}
+                            className={`swatch-btn ${selectedOptions[optionName] === val && !queimaColor ? 'active' : ''} ${!available ? 'unavailable' : ''} ${isPromo ? 'swatch-btn-promo' : ''}`}
                             style={imgUrl ? { backgroundImage: `url("${encodeURI(imgUrl)}")` } : { backgroundColor: '#e2e8f0' }}
                             onClick={() => available && handleOptionSelect(optionName, val)}
                             title={label}
                             type="button"
                             role="radio"
-                            aria-checked={selectedOptions[optionName] === val ? 'true' : 'false'}
+                            aria-checked={selectedOptions[optionName] === val && !queimaColor ? 'true' : 'false'}
                             aria-disabled={!available}
                           >
                             {isPromo && <span className="swatch-promo-tag">-{discountPct(valDiscount)}%</span>}
@@ -657,6 +718,43 @@ export default function ProductDetails() {
                 <p className="bn-offpattern-note">
                   {rawPrice ? `${formatPrice(getPromoPrice(rawPrice, 0.3))} (de ${formatPrice(rawPrice)}) nessas cores. ` : ''}
                   Disponibilidade limitada ao estoque — confirme a cor pelo WhatsApp.
+                </p>
+              </div>
+            )}
+
+            {/* Queima de Estoque: cores da queima como variacao deste produto, com preco proprio */}
+            {offPatternColors.length === 0 && queimaColors.length > 0 && (
+              <div className="info-section queima-section">
+                <h2 className="info-section-title">
+                  Queima de Estoque <span className="queima-pct">até -{getQueimaMaxPct(product.id)}%</span>
+                </h2>
+                <div className="queima-chips" role="radiogroup" aria-label="Cores da Queima de Estoque">
+                  {queimaColors.map((c) => {
+                    const img = getQueimaSwatch(product.id, c);
+                    return (
+                      <button
+                        key={c}
+                        type="button"
+                        role="radio"
+                        className={`queima-chip${queimaColor === c ? ' active' : ''}`}
+                        title={`${c} — Queima de Estoque`}
+                        aria-checked={queimaColor === c ? 'true' : 'false'}
+                        onClick={() => handleQueimaColor(c)}
+                      >
+                        <span
+                          className="queima-dot"
+                          style={img ? { backgroundImage: `url("${encodeURI(img)}")` } : undefined}
+                        />
+                        {c}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="queima-note">
+                  {queimaColor
+                    ? 'Só aparecem as embalagens que estão na queima nesta cor. '
+                    : 'Escolha uma cor para ver as embalagens e o preço da queima. '}
+                  Disponibilidade limitada ao estoque.
                 </p>
               </div>
             )}
