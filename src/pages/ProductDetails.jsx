@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { createPortal } from 'react-dom';
 import { loadProducts } from '../utils/csvParser';
 import { getColorImage } from '../utils/colorHelper';
 import { getLureColorImage, lureColorManifest } from '../utils/lureColorImages';
@@ -22,6 +23,10 @@ export default function ProductDetails() {
   const [selectedOptions, setSelectedOptions] = useState({});
   const [currentVariant, setCurrentVariant] = useState(null);
   const [selecaoQty, setSelecaoQty] = useState(1);
+  // Barra fixa de compra no celular: aparece quando o botao principal de
+  // "Adicionar" esta fora da tela (a pagina tem varias telas de opcoes).
+  const [addRowEl, setAddRowEl] = useState(null);
+  const [showStickyBuy, setShowStickyBuy] = useState(false);
   const [offColor, setOffColor] = useState(null);
   // cor da Queima de Estoque escolhida (variacao em promocao do proprio produto)
   const [queimaColor, setQueimaColor] = useState(null);
@@ -133,6 +138,18 @@ export default function ProductDetails() {
       setCurrentVariant(matchedVariant || product.variants[0]);
     }
   }, [selectedOptions, product, queimaColor]);
+
+  useEffect(() => {
+    if (!addRowEl || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(([entry]) => setShowStickyBuy(!entry.isIntersecting));
+    io.observe(addRowEl);
+    return () => io.disconnect();
+  }, [addRowEl]);
+
+  useEffect(() => {
+    document.body.classList.toggle('sticky-buy-on', showStickyBuy);
+    return () => document.body.classList.remove('sticky-buy-on');
+  }, [showStickyBuy]);
 
   if (loading) {
     return (
@@ -759,20 +776,9 @@ export default function ProductDetails() {
               </div>
             )}
 
-            {/* CTA Actions */}
+            {/* CTA Actions: a acao principal (Minha Selecao) vem primeiro e em destaque */}
             <div className="detail-actions">
-              <button
-                className="btn btn-primary btn-whatsapp"
-                onClick={() => window.open(getWhatsAppLink(), '_blank', 'noopener noreferrer')}
-                type="button"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.458L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436.002 9.858-4.417 9.86-9.86.001-2.638-1.024-5.117-2.884-6.979C16.59 1.905 14.113.882 11.48.882c-5.441 0-9.863 4.42-9.865 9.861 0 1.682.454 3.32 1.317 4.757l-.988 3.605 3.702-.971zm11.367-7.252c-.3-.149-1.777-.875-2.05-.974-.274-.1-.474-.149-.674.15-.2.299-.774.974-.949 1.173-.174.199-.349.224-.648.075-.3-.15-1.263-.465-2.403-1.482-.888-.793-1.488-1.77-1.663-2.069-.175-.299-.019-.461.13-.61.135-.134.3-.349.449-.523.149-.174.199-.299.299-.498.1-.2.05-.374-.025-.523-.075-.15-.674-1.62-.924-2.22-.243-.585-.49-.507-.674-.516-.174-.008-.374-.01-.574-.01-.2 0-.524.075-.798.374-.274.299-1.048 1.022-1.048 2.492 0 1.47 1.073 2.89 1.223 3.089.15.2 2.11 3.22 5.111 4.516.713.308 1.27.493 1.704.63.716.228 1.368.196 1.883.119.574-.085 1.777-.726 2.025-1.42.249-.696.249-1.293.174-1.418-.075-.125-.274-.199-.573-.349z"/>
-                </svg>
-                Solicitar via WhatsApp
-              </button>
-
-              <div className="selecao-add-row">
+              <div className="selecao-add-row" ref={setAddRowEl}>
                 <div className="selecao-qty-stepper">
                   <button type="button" onClick={() => setSelecaoQty((q) => Math.max(1, q - 1))} aria-label="Diminuir quantidade">−</button>
                   <span>{selecaoQty}</span>
@@ -788,15 +794,53 @@ export default function ProductDetails() {
                 </button>
               </div>
 
-              <div className="action-row">
-                <a href="https://chumbadas.com.br" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-                  Comprar no Site
+              <button
+                className="btn btn-whatsapp-outline"
+                onClick={() => window.open(getWhatsAppLink(), '_blank', 'noopener noreferrer')}
+                type="button"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.458L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436.002 9.858-4.417 9.86-9.86.001-2.638-1.024-5.117-2.884-6.979C16.59 1.905 14.113.882 11.48.882c-5.441 0-9.863 4.42-9.865 9.861 0 1.682.454 3.32 1.317 4.757l-.988 3.605 3.702-.971zm11.367-7.252c-.3-.149-1.777-.875-2.05-.974-.274-.1-.474-.149-.674.15-.2.299-.774.974-.949 1.173-.174.199-.349.224-.648.075-.3-.15-1.263-.465-2.403-1.482-.888-.793-1.488-1.77-1.663-2.069-.175-.299-.019-.461.13-.61.135-.134.3-.349.449-.523.149-.174.199-.299.299-.498.1-.2.05-.374-.025-.523-.075-.15-.674-1.62-.924-2.22-.243-.585-.49-.507-.674-.516-.174-.008-.374-.01-.574-.01-.2 0-.524.075-.798.374-.274.299-1.048 1.022-1.048 2.492 0 1.47 1.073 2.89 1.223 3.089.15.2 2.11 3.22 5.111 4.516.713.308 1.27.493 1.704.63.716.228 1.368.196 1.883.119.574-.085 1.777-.726 2.025-1.42.249-.696.249-1.293.174-1.418-.075-.125-.274-.199-.573-.349z"/>
+                </svg>
+                Solicitar via WhatsApp
+              </button>
+
+              <div className="action-links">
+                <a href="https://chumbadas.com.br" target="_blank" rel="noopener noreferrer">
+                  Comprar no site ↗
                 </a>
-                <Link to="/" className="btn btn-secondary">
-                  Voltar ao Catálogo
-                </Link>
+                <Link to="/">← Voltar ao catálogo</Link>
               </div>
             </div>
+
+            {/* Barra fixa de compra (so no celular, via CSS). Vai por portal para o
+                body: o .view-fade tem transform e prenderia o position:fixed. */}
+            {createPortal(<div className={`sticky-buy${showStickyBuy ? ' is-visible' : ''}`} aria-hidden={!showStickyBuy}>
+              <div className="sticky-buy-price">
+                {promoPrice ? (
+                  <>
+                    <span className="sticky-buy-old">{formatPrice(rawPrice)}</span>
+                    <strong>{formatPrice(promoPrice)}</strong>
+                  </>
+                ) : (
+                  <strong>{displayPrice}</strong>
+                )}
+              </div>
+              <div className="selecao-qty-stepper">
+                <button type="button" tabIndex={showStickyBuy ? 0 : -1} onClick={() => setSelecaoQty((q) => Math.max(1, q - 1))} aria-label="Diminuir quantidade">−</button>
+                <span>{selecaoQty}</span>
+                <button type="button" tabIndex={showStickyBuy ? 0 : -1} onClick={() => setSelecaoQty((q) => q + 1)} aria-label="Aumentar quantidade">+</button>
+              </div>
+              <button
+                type="button"
+                className="btn btn-selecao sticky-buy-btn"
+                tabIndex={showStickyBuy ? 0 : -1}
+                disabled={!canAddToSelecao}
+                onClick={handleAddToSelecao}
+              >
+                Adicionar
+              </button>
+            </div>, document.body)}
 
             {/* Technical Specs */}
             <div className="info-section">
