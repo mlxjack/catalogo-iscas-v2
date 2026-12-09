@@ -18,6 +18,7 @@ function PromoBanner() {
   // janela (ex.: Dia do Cliente encerrando a meia-noite), sem precisar
   // de reload da pagina.
   const [, forceTick] = useState(0);
+  const { pathname } = useLocation();
   useEffect(() => {
     const id = setInterval(() => forceTick((n) => n + 1), 60000);
     return () => clearInterval(id);
@@ -39,6 +40,20 @@ function PromoBanner() {
   }
 
   if (!isPromoActive()) return null;
+
+  // Fora da home (pagina de produto) o banner grande empurrava o produto para
+  // baixo da dobra: ali vira uma faixa fina com a mesma informacao.
+  if (pathname !== '/') {
+    return (
+      <div className="promo-strip" role="note">
+        <span className="promo-strip-tag">12% OFF</span>
+        <span>
+          nas cores <span className="promo-strip-colors">Chá, Rapadura, Roxo Estelar e Preto Brilhante</span> até 31/12
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div className="promo-banner">
       <img
