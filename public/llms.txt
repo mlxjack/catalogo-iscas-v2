@@ -1,0 +1,104 @@
+# Chumbada Oficial — Catálogo de Iscas
+
+> Iscas soft: camarões, shads, grubs e outras iscas artificiais macias, em várias cores. Catálogo online da Chumbada Oficial, fabricante brasileira de equipamento de pesca. Venda direta da fábrica só para lojistas (atacado, com CNPJ).
+
+Esta é a versão **com preços**: os valores mostrados são de atacado, para lojistas, e podem mudar. O preço que vale é o da loja B2B no momento do pedido.
+
+Todos os catálogos da Chumbada: https://catalogosdeprecos.chumbada.com.br/ (resumo para IA: https://catalogosdeprecos.chumbada.com.br/llms.txt)
+
+## Produtos (70)
+
+O catálogo é uma aplicação em JavaScript; os links abaixo abrem cada produto direto. Cores, SKUs e variações de cada produto estão em https://catalogosdeprecos.chumbada.com.br/search-index.json (campo `k`).
+
+- [Isca Artificial AjiAero](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajiaero): R$ 7,84 – R$ 83,79
+- [Isca Artificial AjiDorome](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-ajidorome): R$ 7,84 – R$ 111,72
+- [Isca Artificial AjiEgg](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajiegg): R$ 8,16 – R$ 116,29
+- [Isca Artificial AjiGrub](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-ajigrub): R$ 7,20 – R$ 102,61
+- [Isca Artificial AjiKoka](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajikoka): R$ 7,84 – R$ 167,58
+- [Isca Artificial AjiMembrana](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-ajimembrana): R$ 7,90 – R$ 112,58
+- [Isca Artificial AjiMimizu](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-ajimimizu): R$ 12,64 – R$ 120,08
+- [Isca Artificial AjiMushi](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajimushi): R$ 7,84 – R$ 83,79
+- [Isca Artificial AjiShrimp](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajishirimp): R$ 8,48 – R$ 120,85
+- [Isca Artificial Bait Boss](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-bait-boss): R$ 13,60 – R$ 684,00
+- [Isca Artificial Batelouca](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-batelouca): R$ 12,80 – R$ 802,56
+- [Isca Artificial Boom Paddle](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-boom-paddle): R$ 11,20 – R$ 2052,00
+- [Isca Artificial Bubble Tube](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-bubble-tube): R$ 22,00 – R$ 627,00
+- [Isca Artificial Camarao Jig Head Articulado](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-camarao-jig-head-articulado): R$ 11,20 – R$ 480,00
+- [Isca Artificial Camarao Offset Articulado](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-camarao-offset-articulado): R$ 9,22 – R$ 480,00
+- [Isca Artificial Camarão Articulado](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-camarao-articulado): R$ 27,20 – R$ 35,20
+- [Isca Artificial Camarão Chiclete](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-camarao-chiclete): R$ 7,20 – R$ 300,96
+- [Isca Artificial Dança D'Água](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-danca-dagua): R$ 8,00 – R$ 547,20
+- [Isca Artificial Grub](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-grub): R$ 8,00 – R$ 410,40
+- [Isca Artificial Linguado](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-linguado): R$ 19,20 – R$ 820,80
+- [Isca Artificial Pitu](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-pitu): R$ 5,60 – R$ 304,00
+- [Isca Artificial Sapinho Costela](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-sapinho-costela): R$ 14,40 – R$ 820,80
+- [Isca Artificial Sapo Estica](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-sapo-estica): R$ 9,60 – R$ 478,80
+- [Isca Artificial Serelepe](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-serelepe): R$ 8,00 – R$ 256,50
+- [Isca Artificial Shad Gaikotsu](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-shad-gaikotsu): R$ 11,04 – R$ 304,38
+- [Isca Artificial Shad Padoru](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-shad-padoru): R$ 9,00 – R$ 370,50
+- [Isca Artificial Tatsumaki](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-tatsumaki): R$ 15,84 – R$ 501,60
+- [Isca Artificial ViperBug](https://precodasiscas.chumbada.com.br/#/product/isca-artificial-viperbug): R$ 12,80 – R$ 684,00
+- [Kit Anteninha Átomo 11mm - 2 Unidades](https://precodasiscas.chumbada.com.br/#/product/kit-anteninha-2-unidades): R$ 5,00
+- [Kit Isca Artificial Aji Nagare](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-aji-nagare): R$ 11,20 – R$ 159,60
+- [Kit Isca Artificial AjiBall](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajineedle-1): R$ 12,80 – R$ 136,80
+- [Kit Isca Artificial AjiBeast](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajibeast): R$ 14,40 – R$ 153,90
+- [Kit Isca Artificial AjiFukura](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-aji-fukura): R$ 11,20 – R$ 159,60
+- [Kit Isca Artificial AjiHane](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajihane): R$ 14,40 – R$ 307,81
+- [Kit Isca Artificial AjiKaze](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajikaze): R$ 9,60 – R$ 136,80
+- [Kit Isca Artificial AjiMizu](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajimizu): R$ 12,80 – R$ 182,40
+- [Kit Isca Artificial AjiNeedle](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajineedle): R$ 12,80 – R$ 136,80
+- [Kit Isca Artificial AjiRing](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajiring): R$ 12,00 – R$ 256,50
+- [Kit Isca Artificial AjiSho](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajisho): R$ 11,20 – R$ 239,41
+- [Kit Isca Artificial AjiStingV](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajistingv): R$ 11,20 – R$ 119,70
+- [Kit Isca Artificial AjiTwin](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-ajitwin): R$ 11,20 – R$ 239,41
+- [Kit Isca Artificial Belly Fluke](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-belly-fluke): R$ 8,00 – R$ 307,81
+- [Kit Isca Artificial Claw Strike](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-claw-strike): R$ 9,60 – R$ 239,41
+- [Kit Isca Artificial Double Grub](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-double-grub): R$ 11,20 – R$ 273,60
+- [Kit Isca Artificial Easy Drift](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-easy-drift): R$ 11,20 – R$ 410,40
+- [Kit Isca Artificial FatFish](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-fatfish): R$ 11,00 – R$ 256,50
+- [Kit Isca Artificial FatWorm](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-fatworm): R$ 16,00 – R$ 923,41
+- [Kit Isca Artificial FiloTail](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-filotail): R$ 11,20 – R$ 437,76
+- [Kit Isca Artificial Folha](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-folha): R$ 12,80 – R$ 547,20
+- [Kit Isca Artificial Garra Braba](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-garra-brava): R$ 14,40 – R$ 820,80
+- [Kit Isca Artificial Gfluke](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-gfluke): R$ 11,20 – R$ 239,41
+- [Kit Isca Artificial Grilo](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-grilo): R$ 16,00 – R$ 228,00
+- [Kit Isca Artificial LacraWorm](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-lacraworm-copia): R$ 12,00 – R$ 273,60
+- [Kit Isca Artificial Lagartail](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-lagartail): R$ 12,80 – R$ 547,20
+- [Kit Isca Artificial Lagartixa](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-lagartixa): R$ 10,40 – R$ 256,50
+- [Kit Isca Artificial Lagostim](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-lagostim): R$ 16,00 – R$ 456,00
+- [Kit Isca Artificial LegFrog](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-legfrog): R$ 11,20 – R$ 547,20
+- [Kit Isca Artificial Lesma](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-lesma): R$ 17,60 – R$ 376,21
+- [Kit Isca Artificial LightHane](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-lighthane): R$ 14,40 – R$ 307,81
+- [Kit Isca Artificial Mini Paddle](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-mini-paddle): R$ 14,40 – R$ 205,20
+- [Kit Isca Artificial Morceguinho](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-morceguinho): R$ 12,80 – R$ 547,20
+- [Kit Isca Artificial Mustache Grub](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-mustache-grub): R$ 14,40 – R$ 205,20
+- [Kit Isca Artificial Pepino do Mar](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-pepino-do-mar): R$ 16,00 – R$ 820,80
+- [Kit Isca Artificial SnakeTail](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-snaketail): R$ 11,20 – R$ 456,00
+- [Kit Isca Artificial Tip Worm](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-tipworm): R$ 20,00 – R$ 427,50
+- [Kit Isca Artificial Tornado Worm](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-tornado-worm): R$ 9,60 – R$ 171,01
+- [Kit Isca Artificial VibraWorm](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-vibraworm): R$ 11,20 – R$ 273,60
+- [Kit Isca Artificial Wave Grub](https://precodasiscas.chumbada.com.br/#/product/kit-isca-artificial-wave-grub): R$ 16,00 – R$ 427,50
+- [Kit Soft Hattlin](https://precodasiscas.chumbada.com.br/#/product/kit-soft-hattlin): R$ 22,88
+- [Pincho Jig de Treino](https://precodasiscas.chumbada.com.br/#/product/pincho-jig-de-treino): R$ 13,80
+
+## Como comprar
+
+- **Lojistas e distribuidores (atacado):** a venda direta da fábrica é só para empresas, pela loja B2B https://chumbadas.com.br.
+  1. Faça o cadastro da loja com CNPJ em https://chumbadas.com.br/account/register.
+  2. Depois que o cadastro é aprovado, os preços e o botão de compra aparecem na loja.
+  3. Pedido mínimo de R$ 900,00.
+  - Passo a passo: https://chumbadas.com.br/pages/processo-de-compras
+- **Pescador (consumidor final):** compre os produtos oficiais nos marketplaces:
+  - Mercado Livre: https://lista.mercadolivre.com.br/chumbada-oficial
+  - Shopee: https://shopee.com.br/search?keyword=chumbada%20oficial
+- Os catálogos são vitrines: não têm carrinho nem checkout.
+
+## Contato
+
+- WhatsApp comercial: +55 11 94190-0602 (https://wa.me/5511941900602)
+- E-mail: comercial@chumbada.com.br
+- Site institucional: https://chumbada.com.br
+- Instagram: https://www.instagram.com/chumbada_oficial/
+- YouTube: https://www.youtube.com/@CHUMBADAOFICIAL
+
+_Atualizado em 2026-12-09._
